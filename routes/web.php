@@ -33,4 +33,13 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
+//resource == GET POST PUT PATCH DELETE HTTP (re: all)
+//GET -> Index, show, edit
+//POST -> Create
+//PUT/PATCH -> update
+//DELETE -> destroy
+ Route::resource('chirps', \App\Http\Controllers\ChirpController::class)
+    -> only(['index', 'store'])
+    -> middleware(['auth',  ]);
+
 require __DIR__.'/auth.php';
